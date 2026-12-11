@@ -1,0 +1,22 @@
+# docker compose up --build
+# Lê os segredos de .env (copie de .env.example). A porta só abre em loopback;
+# para expor na internet, ponha um proxy reverso com HTTPS na frente.
+services:
+  cerebro:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - cerebro-vault:/app/vault
+      - cerebro-index:/app/index
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cerebro-vault:
+  cerebro-index:

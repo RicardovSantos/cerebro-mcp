@@ -1,0 +1,9 @@
+# Usa as regras padrão do gitleaks e libera apenas os testes: lá existem valores
+# fictícios (ex.: "api_key: abcdef123456789") que servem justamente para provar
+# que o servidor barra texto com cara de credencial.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "valores fictícios nos testes"
+paths = ['''server/tests/''']

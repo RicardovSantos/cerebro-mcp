@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-label="Arquitetura do Cérebro MCP">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+    .t { font-size: 22px; font-weight: 700; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 15px; fill: #334155; }
+    .m { font-size: 13.5px; fill: #475569; }
+    .box { stroke-width: 2; rx: 12; }
+    .seta { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#seta); }
+  </style>
+  <rect width="1200" height="670" rx="18" fill="#f8fafc"/>
+  <text x="600" y="46" text-anchor="middle" class="t">Arquitetura</text>
+
+  <!-- clientes -->
+  <rect class="box" x="40" y="130" width="220" height="250" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="150" y="166" text-anchor="middle" class="h">Clientes MCP</text>
+  <text x="150" y="206" text-anchor="middle" class="s">Claude Code</text>
+  <text x="150" y="236" text-anchor="middle" class="s">Claude Desktop</text>
+  <text x="150" y="266" text-anchor="middle" class="s">App web e celular</text>
+  <text x="150" y="296" text-anchor="middle" class="s">Qualquer cliente</text>
+  <text x="150" y="322" text-anchor="middle" class="s">compatível com MCP</text>
+
+  <path class="seta" d="M262 255 L338 255"/>
+  <text x="300" y="232" text-anchor="middle" class="m">HTTPS</text>
+  <text x="300" y="278" text-anchor="middle" class="m">Bearer</text>
+
+  <!-- servidor -->
+  <rect class="box" x="340" y="90" width="500" height="340" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="590" y="126" text-anchor="middle" class="h">Servidor Cérebro MCP · Node 22 · Hono</text>
+
+  <rect class="box" x="364" y="146" width="226" height="64" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="477" y="174" text-anchor="middle" class="h">Autenticação</text>
+  <text x="477" y="196" text-anchor="middle" class="m">token, host, recusa sem token</text>
+
+  <rect class="box" x="610" y="146" width="206" height="64" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="713" y="174" text-anchor="middle" class="h">19 ferramentas</text>
+  <text x="713" y="196" text-anchor="middle" class="m">leitura, escrita, saúde</text>
+
+  <rect class="box" x="364" y="228" width="226" height="86" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="477" y="256" text-anchor="middle" class="h">Busca híbrida</text>
+  <text x="477" y="278" text-anchor="middle" class="m">BM25 + embeddings → RRF</text>
+  <text x="477" y="298" text-anchor="middle" class="m">reranker + notas vizinhas</text>
+
+  <rect class="box" x="610" y="228" width="206" height="86" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="713" y="256" text-anchor="middle" class="h">Escrita protegida</text>
+  <text x="713" y="278" text-anchor="middle" class="m">simular, justificativa,</text>
+  <text x="713" y="298" text-anchor="middle" class="m">trava de autorização</text>
+
+  <rect class="box" x="364" y="332" width="452" height="76" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="590" y="360" text-anchor="middle" class="h">Modelos locais (sem API externa)</text>
+  <text x="590" y="384" text-anchor="middle" class="m">multilingual-e5-small (vetores) · jina-reranker-v2 (reordenação)</text>
+
+  <!-- destinos -->
+  <path class="seta" d="M842 190 L918 190"/>
+  <path class="seta" d="M842 255 L918 255"/>
+  <path class="seta" d="M842 320 L918 320"/>
+
+  <rect class="box" x="920" y="130" width="240" height="90" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="1040" y="166" text-anchor="middle" class="h">Vault (Markdown)</text>
+  <text x="1040" y="192" text-anchor="middle" class="m">notas com [[wiki-links]]</text>
+
+  <rect class="box" x="920" y="236" width="240" height="90" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="1040" y="272" text-anchor="middle" class="h">Índice</text>
+  <text x="1040" y="298" text-anchor="middle" class="m">BM25 · vetores · grafo</text>
+
+  <rect class="box" x="920" y="342" width="240" height="90" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="1040" y="378" text-anchor="middle" class="h">GitHub (opcional)</text>
+  <text x="1040" y="404" text-anchor="middle" class="m">1 commit por escrita</text>
+
+  <!-- legenda inferior -->
+  <rect x="40" y="470" width="1120" height="178" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="64" y="504" class="h">Como uma escrita é tratada</text>
+  <text x="64" y="534" class="s">1. Valida o caminho e exige a justificativa (uma frase, obrigatória).</text>
+  <text x="64" y="560" class="s">2. Detecta o que é protegido: ops/, Arquivo/, templates/, raiz, pasta nova, texto com cara de credencial e campos de autorização humana.</text>
+  <text x="64" y="586" class="s">3. Sem confirmado:true (ou com simular:true), devolve só a prévia e não grava nada.</text>
+  <text x="64" y="612" class="s">4. Com confirmação, grava, reindexa a nota e registra a escrita em ops/escritas/.</text>
+  <text x="64" y="638" class="s">5. Envia ao GitHub um único commit. Falha de rede nunca desfaz a escrita: vira aviso no retorno.</text>
+</svg>

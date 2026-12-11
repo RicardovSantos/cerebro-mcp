@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Dados do usuário: nunca versione o seu vault real nem o índice gerado.
+/vault/
+/index/
+server/index/
+server/index-local/
+
+*.log
+.DS_Store
