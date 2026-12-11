@@ -17,6 +17,12 @@ Servidor [MCP](https://modelcontextprotocol.io) que transforma uma pasta de nota
 
 Nasceu de uso real: é o servidor por trás do meu segundo cérebro pessoal, rodando em produção. Este repositório é a versão aberta, com um **vault de exemplo fictício** para você testar em um minuto.
 
+## Por que eu fiz este MCP
+
+| Problema | Solução |
+|---|---|
+| Toda conversa com IA começava do zero: eu repetia o contexto dos meus projetos, das decisões já tomadas e das minhas preferências. | Transformei uma pasta de notas em Markdown em memória de longo prazo consultável por MCP, com busca que combina palavra exata e significado, e escrita com justificativa que vira um commit. |
+
 ## Por que existe
 
 Uma conversa com IA esquece tudo quando termina. Soluções de memória prontas costumam guardar fatos soltos num formato que você não controla. Aqui a memória é:
